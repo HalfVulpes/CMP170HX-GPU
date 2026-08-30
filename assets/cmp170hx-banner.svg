@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">CMP 170HX PCIe capability research</title>
+  <desc id="desc">An evidence-first community investigation of the CMP 170HX Gen3 capability gate.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.55" stop-color="#102f46"/>
+      <stop offset="1" stop-color="#0d5a5a"/>
+    </linearGradient>
+    <linearGradient id="trace" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#45e0c2" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#45e0c2"/>
+      <stop offset="1" stop-color="#8cff79" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <g opacity="0.13" fill="none" stroke="#9ceadf">
+    <path d="M0 58h190l34 34h170l28-28h248l30 30h500"/>
+    <path d="M0 262h150l42-42h226l30 30h180l44-44h528"/>
+    <path d="M872 0v82l-38 38v88l40 40v72"/>
+    <path d="M282 0v72l32 32v112l-36 36v48"/>
+  </g>
+  <path d="M78 161h145l42-42h158l44 84h146l42-42h507" fill="none" stroke="url(#trace)" stroke-width="5" filter="url(#glow)"/>
+  <g fill="#45e0c2">
+    <circle cx="223" cy="161" r="7"/><circle cx="423" cy="119" r="7"/>
+    <circle cx="573" cy="203" r="7"/><circle cx="615" cy="161" r="7"/>
+  </g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="72" y="95" fill="#eefcf9" font-size="24" font-weight="600" letter-spacing="3">EVIDENCE-FIRST HARDWARE RESEARCH</text>
+    <text x="72" y="172" fill="#ffffff" font-size="58" font-weight="750">CMP 170HX · PCIe Gen3</text>
+    <text x="72" y="228" fill="#b8e9e1" font-size="25">Mapping the capability gate — without pretending Gen2 is Gen3</text>
+    <text x="72" y="276" fill="#8fbab5" font-size="18">Measured facts · reproducible reasoning · open questions</text>
+  </g>
+</svg>

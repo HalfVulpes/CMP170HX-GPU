@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security-sensitive finding
+    url: https://www.nvidia.com/en-us/security/
+    about: Report a potentially weaponizable security-boundary issue to the vendor first.

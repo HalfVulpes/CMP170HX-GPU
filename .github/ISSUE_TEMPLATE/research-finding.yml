@@ -1,0 +1,68 @@
+name: Research finding
+description: Submit a sourced observation, correction, or independently reproduced result
+title: "[Finding]: "
+labels:
+  - research
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please separate direct measurement from inference. Do not upload proprietary source, firmware, keys, licenses, credentials, or machine identifiers.
+  - type: textarea
+    id: claim
+    attributes:
+      label: Precise claim
+      description: State one falsifiable claim.
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware and platform
+      description: Include PCI ID, memory/board variant if known, root port, and relevant firmware versions. Redact serials and ECIDs.
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Observation stage
+      options:
+        - Pre-driver / post-platform firmware
+        - Post-DevInit / pre-GSP
+        - Post-GSP
+        - Offline source or binary analysis
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reset
+    attributes:
+      label: Reset provenance
+      description: State whether this followed no reset, FLR, hot reset, fundamental reset, PERST#, or a power cycle.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Provide the smallest sufficient raw observation, public references, and SHA-256 hashes.
+    validations:
+      required: true
+  - type: textarea
+    id: interpretation
+    attributes:
+      label: Interpretation and alternatives
+      description: Explain what the evidence supports, what it does not support, and plausible competing explanations.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety and publication checks
+      options:
+        - label: I removed credentials, private addresses, serial numbers, and ECIDs.
+          required: true
+        - label: I am not redistributing proprietary source, firmware, keys, or licenses.
+          required: true
+        - label: I have identified any mutating action and the final hardware state.
+          required: true
