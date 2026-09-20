@@ -43,6 +43,22 @@ Therefore:
 
 The practical problem is upstream of ordinary retraining. The root port can accept a Gen3 target, and the GPU can accept the relevant XP policy writes and speed-change directives, yet the endpoint capability producer still withholds Gen3.
 
+### Follow-up negative control
+
+A later controlled lab observation reached a logical Gen3 request state and
+entered the official physical-transition path, but the endpoint capability and
+target readbacks remained Gen2 and the electrical link stayed Gen2 x16. A
+two-second paired root/endpoint trace contained 463,712 samples: all remained
+Gen2 x16. Root training pulses and endpoint Recovery activity were observed,
+but no sampled endpoint Training, Equalization, 8.0 GT/s, AER/DPC, or Xid
+evidence appeared. Root-only target/equalization controls did not change that
+outcome.
+
+This is a sanitized negative result, not an unlock technique. The private
+implementation and raw lab record are deliberately not published. See
+[Follow-up negative results](docs/FOLLOW_UP_NEGATIVE_RESULTS.md) for the
+claim boundary.
+
 ## Working model
 
 ~~~mermaid
@@ -187,6 +203,7 @@ If you have evidence, please read [CONTRIBUTING.md](CONTRIBUTING.md). A useful r
 | [docs/EVIDENCE.md](docs/EVIDENCE.md) | Claim/evidence matrix and interpretation rules |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Safe research questions and decision gates |
 | [docs/REFERENCES.md](docs/REFERENCES.md) | Public sources, upstream projects, links, and credits |
+| [docs/FOLLOW_UP_NEGATIVE_RESULTS.md](docs/FOLLOW_UP_NEGATIVE_RESULTS.md) | Sanitized later negative physical observations |
 | [wiki/Home.md](wiki/Home.md) | 中文 Wiki 草稿 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to submit a useful finding |
 | [SAFETY.md](SAFETY.md) | Safety, legal, and publication boundaries |

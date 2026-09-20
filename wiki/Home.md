@@ -44,6 +44,22 @@ flowchart TD
 
 v4 没有出现宽度下降、持续 training、fatal AER、Xid 或掉卡。它证明“多 retrain 几次”不是缺失的机制。
 
+## 后续负结果：逻辑 Gen3 不等于物理 Gen3
+
+后续一次受控实验曾让逻辑请求路径进入 Gen3 请求状态并到达官方的物理
+transition 路径，但端点的 capability/target 读回仍是 Gen2，最终链路仍是
+Gen2 x16。两秒内对 root/endpoint 进行 463,712 次配对采样，全部都是
+Gen2 x16；可见 root training 脉冲与端点 Recovery 活动，但未观察到端点
+Training、Equalization 或 8.0 GT/s。
+
+仅设置 root target 或 root 的 equalization 控制也没有改变结果。这进一步
+支持“端点 capability/target plane 或更早的 publisher/latch 才是 blocker”
+的模型，而不是 root policy、retrain 次数或 retimer 参数本身。
+
+该结果是脱敏的负结果总结：不含实现、二进制、固件、寄存器写入序列、机器
+身份或原始日志；不能作为解锁教程。请阅读英文
+[follow-up negative results](../docs/FOLLOW_UP_NEGATIVE_RESULTS.md) 的证据边界。
+
 ## 为什么不能直接改显示值
 
 PCIe Gen3 需要：

@@ -14,6 +14,9 @@ Useful work:
 - independently decode the exact supported-speed-vector producer;
 - identify any earlier capability producer that contradicts the model;
 - compare another unmodified CMP 170HX with preserved provenance.
+- independently test whether a logical Gen3 request can coexist with an
+  unchanged endpoint capability/target plane, without relying on a private
+  implementation; see [the sanitized follow-up result](FOLLOW_UP_NEGATIVE_RESULTS.md).
 
 Exit condition: the model is either independently supported or replaced by a better one.
 
@@ -68,6 +71,11 @@ Only after capability readback passes:
 - bounded LTSSM attempts;
 - immediate stop on width loss, Gen1 fallback, active training, AER/DPC, or policy drift;
 - final hardware Off and evidence seal.
+
+The later negative observation does not relax this gate. In particular, a
+root-side training pulse, a Recovery counter, a visible policy value, or an
+equalization-control write is not proof that the endpoint entered Gen3
+equalization.
 
 ## Deferred
 

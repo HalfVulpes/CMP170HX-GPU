@@ -28,6 +28,9 @@ This page separates direct measurements from reconstruction and open hypotheses.
 | Gen3 support uses fuse-not-set AND hierarchy-set | **Correlated** | Driver-source semantics plus independent exact-binary decoding |
 | GSP is the original CAP2 publisher | **Rejected** | Pre-GSP captures already show the non-Gen3 values |
 | A reversible resident-code policy bypass exists | **Open** | Instruction target mapped; write/delivery not demonstrated |
+| A logical Gen3 request alone can make the endpoint negotiate Gen3 | **Rejected on the observed card** | Later controlled negative result: endpoint capability/target stayed Gen2 and the physical link stayed Gen2 x16 |
+| A transient Gen3 interval occurred during the later controlled request | **Not observed** | 463,712 paired root/endpoint Link Status samples over two seconds remained Gen2 x16 |
+| Root target or root equalization control alone is the missing mechanism | **Rejected on the observed card** | Root-only controls did not change the final Gen2 result |
 | The card can physically negotiate 8.0 GT/s | **Open** | No observed Gen3 link |
 
 ## Minimum evidence for a future Gen3 claim
@@ -49,3 +52,8 @@ An <code>lspci</code> line by itself is not sufficient.
 ## What is intentionally unpublished
 
 Private evidence archives contain machine-specific recovery and fault-containment material. They are not copied here because they include operational details and artifacts that are unnecessary for public peer review. Public claims should be supportable without exposing credentials, proprietary source, firmware blobs, or one-shot mutation payloads.
+
+The [sanitized follow-up negative report](FOLLOW_UP_NEGATIVE_RESULTS.md) adds
+later physical observations without publishing its implementation or raw
+machine-specific record. It should be read as a claim-boundary update, not a
+reproduction guide.
